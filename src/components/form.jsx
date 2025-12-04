@@ -1,5 +1,6 @@
 'use client'
-import { realAction } from "@/lib/actions";
+// import { realAction } from "@/lib/actions";
+import { realAction } from "@/lib/actions-without-zod";
 import { useActionState, useEffect } from "react";
 import { CircleAlert, RefreshCcw } from 'lucide-react'
 import { toast } from "sonner";
@@ -26,7 +27,7 @@ function Formulario() {
                 <label htmlFor="nombre">Nombre:</label>
                 <input id="nombre" name="nombre" className="ring-2"
                     // pattern="[A-Za-zÑñÁÉÍÓÚáéíóú]{1,5}"
-                    // title="Mínimo 1 letra, máximo 5 letras"
+                    // title="Mínimo 2 letras, máximo 10 letras"
                     defaultValue={state.payload?.get("nombre") || ""}  // para recuperar el valor introducido previamente
                 />
             </div>
@@ -44,7 +45,7 @@ function Formulario() {
                 <label htmlFor="edad">Edad:</label>
                 <input type='number' id="edad" name="edad" className="ring-2"
                     defaultValue={state.payload?.get("edad") || ""}  // para recuperar el valor introducido previamente
-                // min={18} max={65}
+                // min={16} max={50}
                 />
             </div>
             {/* {state.issues?.edad && state.issues.edad} */}
